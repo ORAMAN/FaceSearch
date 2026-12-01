@@ -5974,6 +5974,10 @@ def main():
                             numeric_value = int(raw_value)
                         except ValueError:
                             raise ValueError(f"Поле {field_name} должно содержать целый ID.")
+                        # ID города 0 означает поиск без ограничения по городу:
+                        # не передаём city в users.search, иначе VK может применить фильтр.
+                        if field_name == "city" and numeric_value == 0:
+                            continue
                         if numeric_value <= 0:
                             raise ValueError(f"ID поля {field_name} должен быть положительным числом.")
                         search_filters[field_name] = numeric_value
